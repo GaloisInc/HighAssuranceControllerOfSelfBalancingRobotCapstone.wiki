@@ -27,16 +27,13 @@ The solution to this problem is to add a unit delay in the feedback loop.
 
 When the input was less than -0.8 or more than 0.8, the degree of membership would crash to zero instead of remaining constant at one. To solve this I added a saturation block in Simulink which keeps the inputs within their respective boundaries and prevents the degree of membership from crashing to zero. 
     
-3. 
+   3. The fuzzy rules provided in "IMPLEMENTATION OF MAMDAMI FUZZY CONTROL ON A MULTI-DOF TWO-WHEEL INVERTED PENDULUM ROBOT," by Yubai Liu and Xueshan Gao had a different reference direction for "positive torque." This resulted in the system only being stable with negative controller gains. To solve this I changed the consequent of each rule. For example:
+The rule "If e is NB and derivative of e is NB then u is PB" would change to "If e is NB and derivative of e is NB then u is NB."
 
-Next Steps:
-1. 
-2. 
-3. 
+### Next Steps:
+1. Develop a fuzzy yaw controller. 
+2. Check the feasibility regarding the motors and plan on implementation.
+3. Study the Simulink -> Lustre -> Rust code generation process for implementation. The following link provided by Artem looks promising:
+http://www-verimag.imag.fr/ss2lus.html
 
-Potential Issues:
-1. 
 
-### Appendix
-* 
-* 
