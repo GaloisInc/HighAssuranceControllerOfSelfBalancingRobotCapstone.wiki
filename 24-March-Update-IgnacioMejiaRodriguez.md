@@ -13,7 +13,14 @@
 ###  MATLAB Fuzzy inference system (FIS) for the balance controller.
 1. The robot has 2 controllers (A tilt controller & a yaw controller). The fundamental one is evidently the balance controller. The balance controller was inspired by the work in the article "IMPLEMENTATION OF MAMDAMI FUZZY CONTROL ON A MULTI-DOF TWO-WHEEL INVERTED PENDULUM ROBOT," by Yubai Liu and Xueshan Gao. In this article a fuzzy Proportional-plus-Derivative (PD) controller is developed. After slight adjustments to the membership functions and PD gains I developed a fuzzy balance controller with a relatively good response. The response is shown below:
 <img width="1322" alt="Fuzzy_Balance" src="https://user-images.githubusercontent.com/56410614/77478323-05281600-6ddb-11ea-97c1-0ada6f437bdc.png">
-   1. 
+
+The response has no overshoot and a good steady state response. The code to generate the fuzzy inference system has been uploaded to the repository for analysis. It should be noted that there were quite a few issues in the creation of this controller. They are as follows:
+   1. MATLAB has an error that commonly occurs when using the Fuzzy Logic Controller in a feedback loop. The details of this issue are discussed in the following link:
+
+https://www.mathworks.com/matlabcentral/answers/365504-why-i-am-getting-this-error-input-data-dependency-violation-due-to-action-subsystems
+
+The solution to this problem is to add a unit delay in the feedback loop.
+
    2. 
     
 3. 
