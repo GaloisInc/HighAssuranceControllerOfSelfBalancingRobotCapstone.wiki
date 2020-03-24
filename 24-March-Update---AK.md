@@ -19,9 +19,18 @@
    3. Robot has telemetry with webserver
    4. Data history and visualization is working
 ### Embedded Rust Generation with Lustre
-1. Started researching various methods of generating [Lustre code from Simulink](https://www.researchgate.net/publication/221655103_From_Simulink_to_SCADELUSTRE_to_TTA_a_layered_approach_for_distributed_embedded_applications):
-   1. Simulink Gateway (Commercial, not available to us)
+
+1. Installed Kind2 and generated Rust Code tested, `u_0` input
+2. Started researching various methods of generating [Lustre code from Simulink](https://www.researchgate.net/publication/221655103_From_Simulink_to_SCADELUSTRE_to_TTA_a_layered_approach_for_distributed_embedded_applications):
+   1. Simulink Gateway by SCADE (Commercial, not available to us)
    2. [SS2Lus](http://www-verimag.imag.fr/ss2lus.html) (aka Sim2Lus, S2L)
+      1. Only works for MatLab Rev 12-13
+3. Identified [Ocaml Rust generation program](https://github.com/kind2-mc/kind2/blob/develop/src/lustre/lustreToRust.ml)
+Next Steps:
+1. Create Lustre PID controller ([currently in progress](https://github.com/GaloisInc/HighAssuranceControllerOfSelfBalancingRobotCapstone/blob/master/kind2/lus/pid.lus))
+2. Generate Rust PID controller, modify generated PID controller until it works on MKR1010
+   1. Note necessary modifications
+3. Apply modifications to Kind2 lustreToRust file
 
 ### Appendix
 * [Weekly Meetings Notes](https://github.com/Artem1199/ECE-HACoSR2/wiki/Meeting-Agenda-&-Notes)
