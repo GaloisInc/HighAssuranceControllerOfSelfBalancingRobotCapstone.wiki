@@ -1,7 +1,7 @@
 ###  This is a continuation of [Issue #1 - Documentation](https://github.com/GaloisInc/HighAssuranceControllerOfSelfBalancingRobotCapstone/blob/master/docs/Issue%20%231%20%20-%20Documentation.pdf)
 * Note1: Checkout [project schedule](https://docs.google.com/spreadsheets/d/1vF9m_HkNkpC9Qgtnrohm9P0aqUPiy50WmbQA7P8BSLw/edit?usp=sharing) for entire project overview
 * Note2: These are only the tasks completed by Artem K
-## Replacing the Bluetooth Telemetry for MKR1010 board:
+### Replacing the Bluetooth Telemetry for MKR1010 board:
 1. Attempted to use HTTP communication to write data directly to Apache2 Server, and store in SQL
    1. HTTP string is too long, significantly slowed down the processor, and caused hang ups while running
 2. Went with basic TCP communication with [Rust TCPStream program](https://github.com/Artem1199/otis-tcp/tree/213521e0492a6fb77247b8a0346dc709985c218d)
@@ -18,6 +18,11 @@
    2. Robot can run for hours without hanging up
    3. Robot has telemetry with webserver
    4. Data history and visualization is working
+### Embedded Rust Generation with Lustre
+1. Started researching various methods of generating [Lustre code from Simulink](https://www.researchgate.net/publication/221655103_From_Simulink_to_SCADELUSTRE_to_TTA_a_layered_approach_for_distributed_embedded_applications):
+   1. Simulink Gateway (Commercial, not available to us)
+   2. [SS2Lus](http://www-verimag.imag.fr/ss2lus.html) (aka Sim2Lus, S2L)
+
 ### Appendix
 * [Weekly Meetings Notes](https://github.com/Artem1199/ECE-HACoSR2/wiki/Meeting-Agenda-&-Notes)
 * Detailed Project Schedule with Task Completion Tracking: [Project Schedule Status](https://docs.google.com/spreadsheets/d/1vF9m_HkNkpC9Qgtnrohm9P0aqUPiy50WmbQA7P8BSLw/edit?usp=sharing)
