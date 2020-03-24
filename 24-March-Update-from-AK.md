@@ -26,11 +26,15 @@
    2. [SS2Lus](http://www-verimag.imag.fr/ss2lus.html) (aka Sim2Lus, S2L)
       1. Only works for MatLab Rev 12-13
 3. Identified [Ocaml Rust generation program](https://github.com/kind2-mc/kind2/blob/develop/src/lustre/lustreToRust.ml)
+
 Next Steps:
 1. Create Lustre PID controller ([currently in progress](https://github.com/GaloisInc/HighAssuranceControllerOfSelfBalancingRobotCapstone/blob/master/kind2/lus/pid.lus))
 2. Generate Rust PID controller, modify generated PID controller until it works on MKR1010
    1. Note necessary modifications
-3. Apply modifications to Kind2 lustreToRust file
+3. Apply modifications to Kind2 LustreToRust file
+
+Potential Issues:
+1. Ran into issues using `structs` in Rust when attempting the first PID implementations with C++.  Will deal with this issue in Next Step 2
 
 ### Appendix
 * [Weekly Meetings Notes](https://github.com/Artem1199/ECE-HACoSR2/wiki/Meeting-Agenda-&-Notes)
