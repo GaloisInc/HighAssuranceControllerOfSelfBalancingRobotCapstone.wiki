@@ -21,7 +21,11 @@ https://www.mathworks.com/matlabcentral/answers/365504-why-i-am-getting-this-err
 
 The solution to this problem is to add a unit delay in the feedback loop.
 
-   2. 
+   2. The degree of membership for the proportional and derivative inputs would go to zero at the maximum error signal. This can best be explained with the following image:
+
+<img width="938" alt="Membership_Function_for_ed" src="https://user-images.githubusercontent.com/56410614/77480166-71584900-6dde-11ea-9007-692c1cced0e4.png">
+
+When the input was less than -0.8 or more than 0.8, the degree of membership would crash to zero instead of remaining constant at one. To solve this I added a saturation block in Simulink which keeps the inputs within their respective boundaries and prevents the degree of membership from crashing to zero. 
     
 3. 
 
