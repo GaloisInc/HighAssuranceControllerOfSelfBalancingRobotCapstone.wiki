@@ -38,7 +38,7 @@ Rust Issues
   1. Modified for use with C++ see otis-arduino [rust PID controller](https://github.com/Artem1199/otis-arduino/blob/master/otis_twip/Rust-Cortex-M-PID/pidControl/src/lib.rs)
 ### Using Rust structs in C++ Summary:
 1. Allocate memory in C++ using:   `PIDC *p = new PIDC;` (PIDC is our Rust struct), this returns a pointer to a shunk of memory.
-2. Rust requires a shim function to deference the pointer because of namespacing issues(?):
+2. Rust requires a shim function to deference the pointer because of [namespacing issues(?)](http://jakegoulding.com/rust-ffi-omnibus/objects/):
 See `create_PIDC` in example
 3. Use the Rust constructor to save the data in the memory heap:
 `*PIDC_ref =  PIDC::new(kp, ki, kd, SampleTime);`
