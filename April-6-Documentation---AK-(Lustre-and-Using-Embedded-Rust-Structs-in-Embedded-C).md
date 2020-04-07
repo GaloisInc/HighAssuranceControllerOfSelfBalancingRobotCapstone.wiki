@@ -26,7 +26,21 @@ Rust Issues
    6. Test without returning `PIDC` using pointer, works!!
    7. Test using `box::(new_PIDC)` to allocate memory on the heap, works when not returning.
    8. Test using `box::into_raw`, works.
-   9. Test returning ptr with data in heap, does not work.  So memory allocation works in Heap until it is return to C++.
+   9. **Test returning ptr with data in heap, does not work.**  So memory allocation works in Heap until it is return to C++.
    10. Returning in stack seems to works.  Need to find way to access data from `Compute` method.
-
-
+   11. Alternative idea; `new` in C++ to allocate memory on heap based on class, rust inits data at the pointer.
+   12. Able to create the controller, able to call the `Compute` method of the controller struct, able to return `double` from controller. Unable to view saved values.
+   13. Potential solution: `new` in C++, pass ptr to Rust function `create_PIDC` that calls our `::new` constructor
+   14. `create-PIDC` derefs the pointer and places the struct in heap created by C++
+   15. Now pointer in C++ is pointing to the struct that is in heap
+   16. Second Rust function is required to get the Struct, and to call the PIDC `::compute` method.
+1. Modify struct `::compute` method to match old compute function.
+  1. Modified for use with C++ see otis-arduino [rust PID controller](https://github.com/Artem1199/otis-arduino/blob/master/otis_twip/Rust-Cortex-M-PID/pidControl/src/lib.rs)
+### Using Rust structs in C++ Summary:
+1. Allocate memory in C++ using:   `PIDC *p = new PIDC;` (PIDC is our Rust struct), this returns a pointer to a shunk of memory.
+2. Rust requires a shim function to deference the pointer because of namespacing issues(?):
+See `create_PIDC` in example
+3. Use the Rust constructor to save the data in the memory heap:
+`*PIDC_ref =  PIDC::new(kp, ki, kd, SampleTime);`
+4. To use other methods, a function is required to deference the pointer:
+See `compute_PIDC` in example
