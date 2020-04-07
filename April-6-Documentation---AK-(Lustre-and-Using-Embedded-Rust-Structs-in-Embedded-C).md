@@ -39,8 +39,8 @@ Rust Issues
 ### Using Rust structs in C++ Summary:
 1. Allocate memory in C++ using:   `PIDC *p = new PIDC;` (PIDC is our Rust struct), this returns a pointer to a shunk of memory.
 2. Rust requires a shim function to deference the pointer because of [namespacing issues(?)](http://jakegoulding.com/rust-ffi-omnibus/objects/):
-See `create_PIDC` in example
+See `create_PIDC` in rust PID Controller example
 3. Use the Rust constructor to save the data in the memory heap:
 `*PIDC_ref =  PIDC::new(kp, ki, kd, SampleTime);`
 4. To use other methods, a function is required to deference the pointer:
-See `compute_PIDC` in example
+See `compute_PIDC` in rust PID Controller example
