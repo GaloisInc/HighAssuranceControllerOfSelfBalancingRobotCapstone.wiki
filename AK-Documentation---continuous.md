@@ -1,0 +1,42 @@
+## April 21th
+1. Need a way to run two separate libraries at once under 1 testbench.  Each library has its own TOML file and in/out method.
+Lus generated PID breakdown
+1. `main` runs `clap_and_run()`
+2. `clap_and_run()` checks for command line args like `--help` or `--limit`, etc. to run individual functions.
+3. `limit` seems to be working exactly as expected.
+   1. Anything above 1k is set to 1k, anything below -1k is set to -1k
+4. `run()` method of each function:
+   1. Runs `InputReader::mk()` create an InputReader
+   2. Runs read_init using the reader mut and checks for errors
+   3. Then invokes read_next on a loop
+5. `InputReader`: creates a buffer `with_capacity(100)`, and a `stdin()` input.
+6. `read_input()`: `InputReader` data, separates out the values in the commas, checks for "exit" or "quit", places values in a `vec`, returns the `vec`
+7. `read_init()`: runs `read_input` to get vec, then runs `::init` on the inputs to get initial state
+8. `read_next()`: runs `self.next` on inputs to get next state.
+9. `self::init`: Creates structure with initial values, computes initial states, returns the initial state.
+10. `self.next`: Takes input values, computes next state 
+11. Trait `Sized`, a trait that all systems must implement, including Input, Output, input_of, init, next, read_init, read next, etc..
+### Running PID without terminal in/output
+1. Create 
+1. Run `self::init` to initialize PID and run 1st calculation.
+2. Run `self.next` each time a view value needs to be computed.
+3. Compute init will vall Compute_calc init.
+
+### Side Notes:
+1. `cargo build --bins` to build binaries, `./target/debug/Compute_implem` to run the binary, use --XXXX to run specific function.
+2. `Compute()` runs `Compute_calc` to account for time Sampling intervals
+3. `limit()` limits the output between -1k to 1k
+4. Need to implement wrap-to-pi in lustre
+
+## April 18th
+### Building Lustre
+1. Using OPAM makes this process much easier.
+2. Ran into the following error: 
+`fatal: No names found, cannot describe anything.`
+This seems like an issue related to git.  Forked my own copy of Kind2, and fixed my --prefix=<path> seemed to resolve the issue.
+### Rust Testbench
+1. Need to create a rust testbench for comparing the Lustre generated PID with the PID written in Rust.
+2. Rust has a few ways to write tests, first, the library is recommended to be initialized with:
+`cargo new NAME --lib`
+3. Had an issue with `try!` causing rust compile fails.  Removed `edition = "2018"` from the toml file resolved this.
+4. 
