@@ -28,9 +28,9 @@ Lus generated PID breakdown
 3. `limit()` limits the output between -1k to 1k
 4. Need to implement wrap-to-pi in lustre
 
-###Tasks
-1. Update submodules to include TCP, Webserver, and arduino
-2. Continue finding way to run lus generated PID w/o `stdin` `stdout` trasactions.
+### Tasks
+1. Update submodules to include TCP, Webserver, and Arduino
+2. Continue finding way to run lus generated PID w/o `stdin` `stdout` transactions.
 
 ## April 18th
 ### Building Lustre
