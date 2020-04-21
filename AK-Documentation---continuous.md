@@ -20,13 +20,17 @@ Lus generated PID breakdown
 1. Create 
 1. Run `self::init` to initialize PID and run 1st calculation.
 2. Run `self.next` each time a view value needs to be computed.
-3. Compute init will vall Compute_calc init.
+3. Compute init will call Compute_calc init.
 
 ### Side Notes:
 1. `cargo build --bins` to build binaries, `./target/debug/Compute_implem` to run the binary, use --XXXX to run specific function.
 2. `Compute()` runs `Compute_calc` to account for time Sampling intervals
 3. `limit()` limits the output between -1k to 1k
 4. Need to implement wrap-to-pi in lustre
+
+###Tasks
+1. Update submodules to include TCP, Webserver, and arduino
+2. Continue finding way to run lus generated PID w/o `stdin` `stdout` trasactions.
 
 ## April 18th
 ### Building Lustre
