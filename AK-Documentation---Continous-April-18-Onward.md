@@ -15,12 +15,17 @@ Lus generated PID breakdown
 8. `read_next()`: runs `self.next` on inputs to get next state.
 9. `self::init`: Creates structure with initial values, computes initial states, returns the initial state.
 10. `self.next`: Takes input values, computes next state 
-11. Trait `Sized`, a trait that all systems must implement, including Input, Output, input_of, init, next, read_init, read next, etc..
+11. Trait `Sized`, a trait that all systems must implement, including Input, Output, input_of, init, next, read_init, read next, etc.. 
+12. `Compute()` requires an `Input` type input, Input type is created using `input_of`
+13. `impl`, implement are trait called `Sys`, which has various types and functions.
+    1. `pub trait` simply gives a basic overview of the functions and types
+    2. `impl Sys for xxxxxx` describes details specific to each class.
 ### Running PID without terminal in/output
 1. Create 
 1. Run `self::init` to initialize PID and run 1st calculation.
 2. Run `self.next` each time a view value needs to be computed.
 3. Compute init will call Compute_calc init.
+4. Preferrable we modify `init` and `next` to be used without a `Self::Input` input, but with a function input.
 
 ### Side Notes:
 1. `cargo build --bins` to build binaries, `./target/debug/Compute_implem` to run the binary, use --XXXX to run specific function.
