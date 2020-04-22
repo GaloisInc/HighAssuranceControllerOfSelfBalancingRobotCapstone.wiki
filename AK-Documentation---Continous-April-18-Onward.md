@@ -1,8 +1,12 @@
 ## April 22nd
+### Acquired New Robot Parts:
+![](https://github.com/GaloisInc/HighAssuranceControllerOfSelfBalancingRobotCapstone/blob/master/docs/25-March/Robot_Parts.jpg)
+1. Will have to focus on completing robot and work in Lustre->Rust conversion later.
 
 ### Running PID without terminal in/output pt.2
 1. So I want to hijack `init` to create the `Compute` struct and initialize it, then return the struct.
    1. I don't care about a result, because Arduino does can't do anything with it.
+2. Use (1.0,2.0,...,7.0) to create an equivalent `Input` type.
 
 ### Side Notes
 1. [Rust Result](https://doc.rust-lang.org/stable/rust-by-example/error/result.html) is a richer version of options, which has 2 options either Ok(T), an element T was found, or Err(E), an error was found.
