@@ -1,4 +1,18 @@
-## April 21th
+## April 22nd
+
+### Running PID without terminal in/output pt.2
+1. So I want to hijack `init` to create the `Compute` struct and initialize it, then return the struct.
+   1. I don't care about a result, because Arduino does can't do anything with it.
+
+### Side Notes
+1. [Rust Result](https://doc.rust-lang.org/stable/rust-by-example/error/result.html) is a richer version of options, which has 2 options either Ok(T), an element T was found, or Err(E), an error was found.
+   1. Enums, Options: Options are either Some or None.  This can be dealt with match for example
+   2. `Some(c) => c.to_string(), //if something found, then convert c to string`
+   3. `None => "Error not found".to_string() //Don't find it, then have an alternative response.`
+2. So returning `Result<Self, String>` returns either the struct itself if everything is OK or an error string with an error message if there was a failure.  Similar to LabVIEW passing through an error.  With the result you have to use a `match` to distinguish between the Ok or the Err.
+3. [try!](https://doc.rust-lang.org/1.9.0/std/macro.try!.html) Helper macro for unwrapping `Result` values, will return Err if error occurs in the function call.
+
+## April 21st
 1. Need a way to run two separate libraries at once under 1 testbench.  Each library has its own TOML file and in/out method.
 Lus generated PID breakdown
 1. `main` runs `clap_and_run()`
