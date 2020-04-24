@@ -1,3 +1,11 @@
+## April 24th
+1. The robot is working pretty well, but now I have to figure out a way to get the PID to interact with the motors properly.
+
+## April 23rd
+1. Worked on mounting MKR1010 board and MPU6050 board ontop of robot.  Mostly wiring.
+2. Hotglue isn't good enough to hold the robot.  Robot fell apart when trying to move batteries.  Hotglued again for now.
+3. Adafruit motor shield required 4 connections, SCL, SDA, 5V, and GND.  (For some reason it won't work w/o the 5v).  The default I2C address is 0x60.
+
 ## April 22nd
 ### Acquired New Robot Parts:
 ![](https://github.com/GaloisInc/HighAssuranceControllerOfSelfBalancingRobotCapstone/blob/master/docs/25-March/Robot_Parts.jpg)
