@@ -1,5 +1,6 @@
 ## April 24th
 1. The robot is working pretty well, but now I have to figure out a way to get the PID to interact with the motors properly.
+![](https://github.com/GaloisInc/HighAssuranceControllerOfSelfBalancingRobotCapstone/blob/master/docs/25-March/built%20robot.jpg)
 
 ## April 23rd
 1. Worked on mounting MKR1010 board and MPU6050 board ontop of robot.  Mostly wiring.
