@@ -31,10 +31,16 @@
 2. Modify `read_input` and `read_next` 
 3. Replace `Result<Self::Input, String>` with `Self::Input` (Ditto for `Self::Output` equivalents)
 4. Remove `fn output_str`, this outputs a string for command-line examples, don't need this.
-5. Create `fn output_flt`, this is necessary to return our `Real` value for use by C++
+5. **Create** `fn output_flt`, this is necessary to return our `Real` value for use by C++
 5. Remove `fn run`, this creates a loop, we don't need this since Arduino/C++ will provide the looping
 7. Remove or replace all `///` documentation
 8. Remove `clamp_and_run`
+9. Remove `parse`, this uses `std` library that we want to avoid
+10. Remove `InputReader`, uses `std`
+11. Remove `help()` and `error <>`, uses `std`
+
+### Additional changes to consider
+9. Replace `Input` type with `Array` type, and remove `input_of`
 
 ## April 24th
 1. The robot is working pretty well, but now I have to figure out a way to get the PID to interact with the motors properly.
