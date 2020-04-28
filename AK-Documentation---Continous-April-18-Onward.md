@@ -24,11 +24,15 @@
        1. This way C++ allocates memory for a vec<floats>, then have Rust populate that vector and feeds it into a function that calls `input_of`.  [Example of C++, Rust vector gibberish.](https://stackoverflow.com/questions/56481970/what-is-the-best-way-to-convert-from-a-c-stdvectorfloat-to-a-rust-vecf32)
 5. I don't think there is a way of doing this, and keeping Sys trait the same everywhere.  What if we had an array of size `arity()`
    1. The input array size can be a value of the struct itself!  Meaning we can keep Sys intact! :D
+6. Order of run is: InputReader -> read_init -> Self::input_of -> Self::init -> loop (read_next -> Self::input_of)
 
 ### Main Changes:
 1. Modify input_of to accept `[Real; svar_arraySize: usize]` instead of `vec<String>`
-2. Remove `read_input` and `read_next` completely, these deal with string inputs.
+2. Modify `read_input` and `read_next` 
 3. Replace `Result<Self::Input, String>` with `Self::Input` (Ditto for `Self::Output` equivalents)
+4. Remove `fn output_str`, this outputs a string for command-line examples, don't need this.
+5. Create `fn output_flt`, this is necessary to return our `Real` value for use by C++
+5. Remove `fn run`, this creates a loop, we don't need this since Arduino/C++ will provide the looping
 
 ## April 24th
 1. The robot is working pretty well, but now I have to figure out a way to get the PID to interact with the motors properly.
