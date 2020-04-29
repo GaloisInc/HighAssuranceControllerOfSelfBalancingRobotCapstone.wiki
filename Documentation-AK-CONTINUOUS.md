@@ -1,3 +1,11 @@
+## April 29th
+### Introducing #no_std and shim functions into generated code
+1. Issues with `Self` when used as input, error for `expected one of 9 possible tokens`, while `Self::` on output works fine.
+2. A lot of programmers use Rust generics instead of types for traits in embedded Rust.
+3. Generics allow users to share the same function for multiple types.
+4. Found an [example](https://github.com/rust-embedded/embedded-hal/blob/master/src/digital.rs) of `Self` used in a trait, and replaced my `Self::Array` with `array: Self::Array`, this seemed to compile.  Not sure why this difference occurs in the `no_std` version.
+5. Having an issue with using the trait function `read_init` outside of the trait.  
+
 ## April 28th
 ### Robot build final notes:
 1. New robot can self balance with Rust PID.
@@ -41,6 +49,10 @@
 
 ### Additional changes to consider
 9. Replace `Input` type with `Array` type, and remove `input_of`
+
+### Making Rust Kind2 generated code C++ friendly
+1. Will need to add shim functions for read_init and read_next
+   1. Is it possible to make this a trait?
 
 ## April 24th
 1. The robot is working pretty well, but now I have to figure out a way to get the PID to interact with the motors properly.
