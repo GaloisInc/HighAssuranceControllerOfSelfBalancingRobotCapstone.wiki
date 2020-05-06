@@ -1,3 +1,9 @@
+## May 6th
+1. Can't seem to call the read_next function outside of the trait.
+2. Issue is that I want to input a mutable reference, but a I can't because everything inside the trait and all the implementations are not mutable.
+3. Considered modifying everything to have a mutable reference for FFI, and ignore it with embedded compiler.
+
+
 ## April 29th
 ### Introducing #no_std and shim functions into generated code
 1. Issues with `Self` when used as input, error for `expected one of 9 possible tokens`, while `Self::` on output works fine.
