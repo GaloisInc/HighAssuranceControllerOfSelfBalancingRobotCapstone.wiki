@@ -1,3 +1,6 @@
+## May 7th
+1. Modifying the Lustre generator file: 
+
 ## May 6th
 1. Can't seem to call the read_next function outside of the trait.
 2. The issue is that I want to input a mutable reference, but an I can't because everything inside the trait and all the implementations is not mutable.
@@ -7,8 +10,16 @@
 6. Making this FFI compatible is a nightmare..
    1. We have to pass in a mutable reference to the memory location, but lus generated code does not work that way.
    2. Attempt to return all new states that are returned with .next.  This was it just modifies the 1 struct instead of overriding the old struct each time.
-   3. Having a hard time understanding the mutable reference, here's a definition `Using the mutable reference means you're referencing the place in memory where the variable x is stored. Across function boundaries, you're able to change the value stored in memory there.`
-   4. So I'm passing a mutable reference into the trait function.  How does that even work?
+   3. Having a hard time understanding the mutable reference, here's a definition `Using the mutable reference means you're referencing the place in memory where the variable x is stored. Across function boundaries, you're able to change the value stored in memory there.
+   4. Removed the `-> Self` on all `next` functions.  This way nothing is returned.  Only the struct is modified, means we don't have to copy anything.  Got the library to compile and ran it on the arduino.
+   5. Noticed I wrote the original lustre program PID wrong and have to fix it in Rust code.  This is mostly to test functionality, not for compiler modification.
+1. Fixing Lustre generated PID:'
+   1. I believe I only really have to modify my 1 `comptue_calc` function.  
+   2. Corrected the 1 function, and had to correct array inputs because arrays also needs Rust/C++ FFI.
+   3. Outputs of old PID and this new lustre generated PID are equal.
+2.  **Robot is balancing itself with the modified lustre PID!!**
+3. Next step modifying Lustre generator.
+
 
 Try removing the return on Self.
 
