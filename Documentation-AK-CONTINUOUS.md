@@ -7,19 +7,23 @@
 4. Cheatsheet from last modification:
 
 ### Main Changes:
-1. Modify input_of to accept `(array: Self::Array)` instead of `vec<String>` **-done**
-2. Modify `read_input` and `read_next` 
-3. Replace `Result<Self::Input, String>` with `Self::Input` (Ditto for `Self::Output` equivalents)
-4. Remove `fn output_str`, this outputs a string for command-line examples, don't need this.
-5. **Create** `fn output_flt`, this is necessary to return our `Real` value for use by C++
-5. Remove `fn run`, this creates a loop, we don't need this since Arduino/C++ will provide the looping
-7. Remove or replace all `///` documentation
-8. Remove `clamp_and_run`
-9. Remove `parse`, this uses `std` library that we want to avoid
-10. Remove `InputReader`, uses `std`
-11. Remove `help()` and `error <>`, uses `std`
+* 1. Modify input_of to accept `(array: Self::Array)` instead of `vec<String>` **-done**
+* 2. Modify `read_input` and `read_next` 
+* 3. Replace `Result<Self::Input, String>` with `Self::Input` (Ditto for `Self::Output` equivalents)
+* 4. Remove `fn output_str`, this outputs a string for command-line examples, don't need this.
+* 5. **Create** `fn output_flt`, this is necessary to return our `Real` value for use by C++
+* 5. Remove `fn run`, this creates a loop, we don't need this since Arduino/C++ will provide the looping
+* 7. Remove or replace all `///` documentation
+* 8. Remove `clamp_and_run`
+* 9. Remove `parse`, this uses `std` library that we want to avoid
+* 10. Remove `InputReader`, uses `std`
+* 11. Remove `help()` and `error <>`, uses `std`
 
+5. I found a way to compile the kind2 program with my modifications.  Running:
 
+`ocamlbuild -j 0 -pkg yojson -cflags -w,@P@U@F kind2.native`
+
+Inside the `kind2/src` folder will build kind2 without building the other OCaml components.  Problem is now I have to learn how to program `Ocaml`
 
 ## May 6th
 1. Can't seem to call the read_next function outside of the trait.
