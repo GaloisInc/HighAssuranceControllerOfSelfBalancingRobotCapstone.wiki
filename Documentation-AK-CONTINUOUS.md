@@ -1,8 +1,16 @@
 ## May 6th
 1. Can't seem to call the read_next function outside of the trait.
-2. Issue is that I want to input a mutable reference, but a I can't because everything inside the trait and all the implementations are not mutable.
-3. Considered modifying everything to have a mutable reference for FFI, and ignore it with embedded compiler.
+2. The issue is that I want to input a mutable reference, but an I can't because everything inside the trait and all the implementations is not mutable.
+3. Considered modifying everything to have a mutable reference for FFI, and ignore it with the embedded compiler.
+4. Creating InputReader, creates a type that reads from the input cmd line input stream.
+5. The program waits for Enter to be pressed at read_line.
+6. Making this FFI compatible is a nightmare..
+   1. We have to pass in a mutable reference to the memory location, but lus generated code does not work that way.
+   2. Attempt to return all new states that are returned with .next.  This was it just modifies the 1 struct instead of overriding the old struct each time.
+   3. Having a hard time understanding the mutable reference, here's a definition `Using the mutable reference means you're referencing the place in memory where the variable x is stored. Across function boundaries, you're able to change the value stored in memory there.`
+   4. So I'm passing a mutable reference into the trait function.  How does that even work?
 
+Try removing the return on Self.
 
 ## April 29th
 ### Introducing #no_std and shim functions into generated code
