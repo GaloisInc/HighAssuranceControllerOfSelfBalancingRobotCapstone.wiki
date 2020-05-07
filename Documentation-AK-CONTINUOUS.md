@@ -1,5 +1,25 @@
 ## May 7th
-1. Modifying the Lustre generator file: 
+1. Modifying the Lustre generator file.  This modification will occur on my fork on Kind2: [lustreToRust](https://github.com/Artem1199/kind2/blob/develop/src/lustre/lustreToRust.ml)
+2. A nice feature would be to add a way call either the embedded Rust compile or the normal `stdin` compilation.
+   1. Could implement this in Flags.ml.  Then modify postAnalysis.ml deal with the flag.  Stretch goal if time allows.
+3. Noticed 1 restriction is that my output if a f64.  This could be a problem if we want something besides f64 output.  Or if we have multiple outputs.
+   1. Found very easy solution to this.  Simply use the already created `Output` function to return `Self::Output` type!
+4. Cheatsheet from last modification:
+
+### Main Changes:
+1. Modify input_of to accept `(array: Self::Array)` instead of `vec<String>` **-done**
+2. Modify `read_input` and `read_next` 
+3. Replace `Result<Self::Input, String>` with `Self::Input` (Ditto for `Self::Output` equivalents)
+4. Remove `fn output_str`, this outputs a string for command-line examples, don't need this.
+5. **Create** `fn output_flt`, this is necessary to return our `Real` value for use by C++
+5. Remove `fn run`, this creates a loop, we don't need this since Arduino/C++ will provide the looping
+7. Remove or replace all `///` documentation
+8. Remove `clamp_and_run`
+9. Remove `parse`, this uses `std` library that we want to avoid
+10. Remove `InputReader`, uses `std`
+11. Remove `help()` and `error <>`, uses `std`
+
+
 
 ## May 6th
 1. Can't seem to call the read_next function outside of the trait.
