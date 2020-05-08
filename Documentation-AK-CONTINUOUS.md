@@ -1,3 +1,17 @@
+## May 8th
+1.  First modification to the string printout for `helper::` function resulted in a compile error with `Ocaml`
+   * `Type 'a -> 'b -> 'c -> 'd -> 'e -> 'f -> 'g -> 'h -> 'i -> 'j is not compatible with type unit`
+2. Somehow I modified the string and changed it's type.
+3. I think I have an easy way around this.  Comment out the code I don't need instead of deleting it.  Should save some time on having to edit all these strings.  Avoid dealing with Ocaml as much as possible.
+
+### Notes:
+1. Ocaml function calls are different **In general the rule is: "bracket around the whole function call — don't put brackets around the arguments to a function call"**
+2. This is how you define a function 
+`let average a b =
+ (a +. b) /. 2.0;;`
+3. Essentially avoid parenthesis.  The function starts after the `=`.
+4. OCaml doesn't have a return keyword — the last expression in a function becomes the result of the function automatically.
+
 ## May 7th
 1. Modifying the Lustre generator file.  This modification will occur on my fork on Kind2: [lustreToRust](https://github.com/Artem1199/kind2/blob/develop/src/lustre/lustreToRust.ml)
 2. A nice feature would be to add a way call either the embedded Rust compile or the normal `stdin` compilation.
