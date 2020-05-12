@@ -1,3 +1,17 @@
+## May 12th
+1. Realize I didn't really to modify any of the Ocaml code for this to work.
+2. Commented out or deleted all of the Rust code that would prevent embedded from working.
+3. Compiled Kind2, compiled the Rust library with kind2, then tested it with arduino.  Balancing worked properly.
+4. **Important note: I have not messed around with assertions yet, so I'm not sure if this will work.**
+5. **I'm not sure what consequences there may be by me using a mutable reference instead of returning a new controller each time like the old generator used to do.**
+6. Probably a good time to start testing everything and cleaning up for a final hand off.
+
+## May 11th
+1. `fmt` is ocaml format pretty-printer combinator.  It exposes `Format` pretty-print functions.
+2. `fmt_helpers` is a function that acceps `fmt` and `systems`
+3. `'a ->` means the function is taking in multiple "any type" inputs and output 
+4. ` -> unit` means it is returning a void.  
+
 ## May 8th
 1.  First modification to the string printout for `helper::` function resulted in a compile error with `Ocaml`
    * `Type 'a -> 'b -> 'c -> 'd -> 'e -> 'f -> 'g -> 'h -> 'i -> 'j is not compatible with type unit`
