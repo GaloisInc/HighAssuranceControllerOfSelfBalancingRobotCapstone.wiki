@@ -4,7 +4,9 @@
 3. Compiled Kind2, compiled the Rust library with kind2, then tested it with arduino.  Balancing worked properly.
 4. **Important note: I have not messed around with assertions yet, so I'm not sure if this will work.**
 5. **I'm not sure what consequences there may be by me using a mutable reference instead of returning a new controller each time like the old generator used to do.**
-6. Probably a good time to start testing everything and cleaning up for a final hand off.
+6. Probably a good time to start testing everything and cleaning up for a final handoff.
+
+Currently, my work outside of this repo is split up into these following repos: `Artem1199/kind2, Artem1199/otis-arduino, Artem1199/otis-TCP, Artem1199/otis-server`.  This was done this way because a lot of these projects are forks of other projects or simply don't fit anywhere on this repo.  
 
 ## May 11th
 1. `fmt` is ocaml format pretty-printer combinator.  It exposes `Format` pretty-print functions.
